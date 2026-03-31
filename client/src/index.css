@@ -1,0 +1,285 @@
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #e8edf6;
+  background: #081120;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(0, 163, 255, 0.2), transparent 30%),
+    linear-gradient(180deg, #0a1324 0%, #081120 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 0.8rem 1.1rem;
+  cursor: pointer;
+  background: linear-gradient(135deg, #37b6ff, #2f7cff);
+  color: white;
+  font-weight: 600;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: linear-gradient(135deg, #7e8aa8, #55627f);
+}
+
+button.danger {
+  background: linear-gradient(135deg, #ff6a88, #ff3c5f);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 19, 36, 0.8);
+  color: #eef4ff;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.hero-banner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18rem;
+  color: #69d0ff;
+  font-size: 0.78rem;
+}
+
+.hero-banner h1,
+.panel h2,
+.report-card h3 {
+  margin: 0;
+}
+
+.subtitle {
+  max-width: 760px;
+  color: #afbedb;
+}
+
+.status-card,
+.metric-card,
+.panel,
+.report-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(9, 17, 31, 0.88);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(14px);
+}
+
+.status-card {
+  min-width: 280px;
+  padding: 1rem 1.2rem;
+  border-radius: 20px;
+}
+
+.status-label {
+  display: inline-block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08rem;
+  color: #69d0ff;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.metric-card {
+  border-radius: 20px;
+  padding: 1.2rem;
+}
+
+.metric-card span {
+  color: #9db0d4;
+  display: block;
+}
+
+.metric-card strong {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 2rem;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+}
+
+.panel {
+  border-radius: 24px;
+  padding: 1.25rem;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.panel-header p {
+  margin: 0.35rem 0 0;
+  color: #9db0d4;
+}
+
+.search-bar {
+  display: flex;
+  gap: 0.75rem;
+  width: min(420px, 100%);
+}
+
+.action-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.table-wrap {
+  overflow: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.95rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+th {
+  color: #8fdcff;
+  background: rgba(55, 182, 255, 0.08);
+  position: sticky;
+  top: 0;
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr:hover,
+.selected-row {
+  background: rgba(55, 182, 255, 0.12);
+}
+
+.empty-state {
+  text-align: center;
+  color: #9db0d4;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #c6d2ea;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.report-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.report-card {
+  border-radius: 20px;
+  padding: 1.2rem;
+}
+
+.report-card p {
+  color: #d4def2;
+}
+
+@media (max-width: 1100px) {
+  .metrics-grid,
+  .main-grid,
+  .report-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-banner,
+  .panel-header,
+  .search-bar {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    padding: 1rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
