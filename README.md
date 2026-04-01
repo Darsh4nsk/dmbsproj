@@ -17,11 +17,56 @@ Database application developed for `BCSE302L - Database System` using `React`, `
 - `server/` - Express and MySQL API
 - `database.sql` - schema and sample data
 
-## Setup
+## Setup on macOS
 
-1. Create the database using `database.sql`.
-2. Copy `server/.env.example` to `server/.env` and update MySQL credentials.
-3. Install dependencies:
+### 1. Install prerequisites
+
+- Install `Node.js` (which includes `npm`) from [nodejs.org](https://nodejs.org/) or with Homebrew:
+
+```bash
+brew install node
+```
+
+- Install `MySQL` with Homebrew:
+
+```bash
+brew install mysql
+brew services start mysql
+```
+
+### 2. Create the database
+
+From the project root, run:
+
+```bash
+mysql -u root < database.sql
+```
+
+If your MySQL user has a password:
+
+```bash
+mysql -u root -p < database.sql
+```
+
+### 3. Configure the backend
+
+Copy the example environment file:
+
+```bash
+cp server/.env.example server/.env
+```
+
+Then update `server/.env` with your MySQL credentials:
+
+```env
+PORT=5000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=election_management
+```
+
+### 4. Install dependencies
 
 ```bash
 cd client
@@ -30,19 +75,31 @@ cd ../server
 npm install
 ```
 
-4. Start the backend:
+### 5. Start the backend
 
 ```bash
 cd server
 npm run dev
 ```
 
-5. Start the frontend:
+The API will run on `http://localhost:5000`.
+
+### 6. Start the frontend
+
+Open a second terminal window:
 
 ```bash
 cd client
 npm run dev
 ```
+
+The frontend will run on `http://localhost:5173`.
+
+## Notes
+
+- The frontend is already configured to call `http://localhost:5000/api`.
+- If `mysql` is not found after installing with Homebrew, restart Terminal and try again.
+- The seeded database now includes more constituencies, polling stations, and sample citizens so the UI looks less empty on first run.
 
 ## Suggested Report Sections
 
